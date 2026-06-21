@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Dubai Corridor Digital-Twin Lab - IRF3 Day 1 PM</title>
+<style>
+:root{--maroon:#8C1D40;--gold:#FFC627;--grey:#595959;--teal:#0F6E78;}
+*{box-sizing:border-box}
+body{margin:0;font-family:Segoe UI,Arial,sans-serif;color:#222;background:#f4f4f4;}
+#bar{background:var(--maroon);color:#fff;padding:10px 16px;display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+#bar h1{font-size:17px;margin:0;font-weight:700}
+#bar .tag{background:var(--gold);color:#000;font-size:10px;font-weight:700;border-radius:4px;padding:2px 6px}
+#bar .sub{font-size:11px;opacity:.85}
+.wrap{display:flex;flex-wrap:wrap;gap:12px;padding:12px}
+.card{background:#fff;border:1px solid #ddd;border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,.08);padding:10px 12px}
+#stage{flex:1 1 620px;min-width:560px}
+#side{flex:1 1 300px;min-width:280px;display:flex;flex-direction:column;gap:12px}
+canvas{width:100%;background:#eef1f3;border-radius:6px;display:block}
+h3{margin:.2em 0 .5em;color:var(--maroon);font-size:14px;border-bottom:2px solid var(--gold);padding-bottom:3px}
+.ctl{display:grid;grid-template-columns:118px 1fr 46px;align-items:center;gap:6px;margin:5px 0;font-size:12px}
+.ctl input[type=range]{width:100%}
+.btns{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+button{background:var(--maroon);color:#fff;border:none;border-radius:6px;padding:6px 11px;cursor:pointer;font-size:12px}
+button:hover{background:#6f1733}
+button.alt{background:var(--teal)}
+.kpi{display:grid;grid-template-columns:1fr auto auto;gap:3px 8px;font-size:12.5px;align-items:center}
+.kpi .h{color:var(--grey);font-size:10px;text-transform:uppercase;letter-spacing:.5px}
+.kpi b{color:var(--maroon)}
+.kpi .d{font-size:11px}
+.up{color:#c0392b}.dn{color:#1e8449}
+.role{font-size:11.5px;border-left:3px solid var(--teal);padding:3px 8px;margin:5px 0;background:#f0f7f8}
+.disc{font-size:10px;color:var(--grey);font-style:italic;margin-top:8px;border-top:1px dashed #ccc;padding-top:5px}
+.legend{font-size:11px;color:var(--grey)} .legend i{display:inline-block;width:11px;height:11px;border-radius:2px;vertical-align:middle;margin:0 3px}
+</style></head><body>
+<div id="bar">
+  <h1>Dubai Corridor &mdash; Digital-Twin Lab</h1>
+  <span class="tag">IRF3 &middot; DAY 1 &middot; PM</span>
+  <span class="sub">state viewer &rarr; consequence viewer &rarr; baseline compare &rarr; role missions</span>
+</div>
+
+<div class="wrap">
+  <div id="stage" class="card">
+    <h3>3-signal arterial (change the policy, watch the consequence)</h3>
+    <canvas id="road" width="900" height="210"></canvas>
+    <div class="legend" style="margin:6px 0">
+      <i style="background:#2ecc71"></i>green &nbsp; <i style="background:#e74c3c"></i>red &nbsp;
+      <i style="background:#2456b8"></i>moving veh &nbsp; <i style="background:#e67e22"></i>queued veh
+    </div>
+    <h3 style="margin-top:8px">Time&ndash;space (green wave)</h3>
+    <canvas id="ts" width="900" height="150"></canvas>
+  </div>
+
+  <div id="side">
+    <div class="card">
+      <h3>Policy controls</h3>
+      <div class="ctl"><label>Cycle C (s)</label><input id="cyc" type="range" min="50" max="140" value="90"><span id="cyc_v">90</span></div>
+      <div class="ctl"><label>Main green %</label><input id="grn" type="range" min="35" max="75" value="55"><span id="grn_v">55</span></div>
+      <div class="ctl"><label>Offset S2 (s)</label><input id="o2" type="range" min="0" max="139" value="30"><span id="o2_v">30</span></div>
+      <div class="ctl"><label>Offset S3 (s)</label><input id="o3" type="range" min="0" max="139" value="60"><span id="o3_v">60</span></div>
+      <div class="ctl"><label>Demand (veh/min)</label><input id="dem" type="range" min="6" max="40" value="20"><span id="dem_v">20</span></div>
+      <div class="ctl"><label>Speed (km/h)</label><input id="spd" type="range" min="30" max="70" value="50"><span id="spd_v">50</span></div>
+      <div class="btns">
+        <button id="play">&#9658; Play</button>
+        <button id="green" class="alt">Auto green-wave</button>
+        <button id="base">Save baseline</button>
+        <button id="reset">Reset</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Live state &amp; consequence</h3>
+      <div class="kpi">
+        <span class="h">metric</span><span class="h">now</span><span class="h">vs base</span>
+        <span>Avg delay (s/veh)</span><b id="k_delay">0</b><span id="d_delay" class="d">&mdash;</span>
+        <span>Arrival-on-green</span><b id="k_aog">0%</b><span id="d_aog" class="d">&mdash;</span>
+        <span>Stops / veh</span><b id="k_stops">0</b><span id="d_stops" class="d">&mdash;</span>
+        <span>Max queue (veh)</span><b id="k_q">0</b><span id="d_q" class="d">&mdash;</span>
+        <span>Throughput (veh)</span><b id="k_thru">0</b><span id="d_thru" class="d">&mdash;</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Role missions (same twin)</h3>
+      <div class="role"><b>G1 Signal engineer:</b> tune cycle/green/offsets for min delay.</div>
+      <div class="role"><b>G2 Safety:</b> is green % starving the side street / pedestrians?</div>
+      <div class="role"><b>G3 TMC:</b> at high demand, which intersection's queue grows first?</div>
+      <div class="role"><b>G4 Transit:</b> does the green wave help a bus that stops mid-block?</div>
+      <div class="role"><b>G5 Data:</b> which KPI would you trust least from real detectors?</div>
+      <div class="disc">Dubai-style training scenario using a simplified deterministic corridor model &mdash; not official RTA data. For teaching the policy&rarr;consequence loop.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const SX=[210,500,790], STOP=8, L=9, GAP=14;     // signal x, stopbar pad, veh len, min gap
+const road=document.getElementById('road'), rc=road.getContext('2d');
+const tsc=document.getElementById('ts').getContext('2d');
+let P={C:90,g:0.55,o2:30,o3:60,dem:20,spd:50};
+let veh=[], t=0, running=false, base=null;
+let stat={delaySum:0,stops:0,arr:0,aog:0,thru:0,maxq:0,exited:0,delayExitSum:0};
+const ids=['cyc','grn','o2','o3','dem','spd'], keys=['C','g','o2','o3','dem','spd'];
+function sync(){P.C=+cyc.value;P.g=grn.value/100;P.o2=+o2.value;P.o3=+o3.value;P.dem=+dem.value;P.spd=+spd.value;
+  cyc_v.textContent=P.C;grn_v.textContent=grn.value;o2_v.textContent=P.o2;o3_v.textContent=P.o3;dem_v.textContent=P.dem;spd_v.textContent=P.spd;
+  o2.max=P.C-1;o3.max=P.C-1;}
+ids.forEach(id=>document.getElementById(id).addEventListener('input',sync));
+sync();
+const offs=()=>[0,P.o2,P.o3];
+function isGreen(i){const gm=P.g*P.C; let tt=((t-offs()[i])%P.C+P.C)%P.C; return tt<gm;}
+const PXPM=900/1000;                       // canvas px per "meter" of 1000 m corridor
+const vpx=()=> (P.spd/3.6)*PXPM*0.55;      // px/s on screen (scaled)
+
+function step(dt){
+  t+=dt;
+  // spawn
+  if(Math.random() < P.dem/60*dt){ if(!veh.length || veh[veh.length-1].x>30) veh.push({x:0,stopped:false,delay:0,stops:0,last:-1,cnt:[false,false,false]}); }
+  veh.sort((a,b)=>b.x-a.x); // front first
+  const v0=vpx();
+  for(let k=0;k<veh.length;k++){
+    const c=veh[k];
+    let maxx=c.x+v0*dt;
+    // leader
+    if(k>0){ const ld=veh[k-1]; maxx=Math.min(maxx, ld.x-L-GAP); }
+    // signal: nearest ahead not passed & red
+    for(let i=0;i<3;i++){ if(SX[i]>c.x && !c.cnt[i]){ if(!isGreen(i)) maxx=Math.min(maxx,SX[i]-STOP); break; } }
+    if(maxx<c.x) maxx=c.x;
+    const moved=maxx-c.x;
+    const wasStopped=c.stopped;
+    c.stopped = moved < v0*dt*0.25;
+    if(c.stopped){ c.delay+=dt; stat.delaySum+=dt; if(!wasStopped){c.stops++; stat.stops++;} }
+    // count crossing
+    for(let i=0;i<3;i++){ if(!c.cnt[i] && maxx>=SX[i]-STOP+0.5 && isGreen(i)){ c.cnt[i]=true; stat.arr++; if(!wasStopped && c.stops===0) stat.aog++; else if(!c.stoppedThisSig){stat.aog+= (c.stops? 0:1);} } }
+    c.x=maxx;
+  }
+  // queue length (stopped vehicles)
+  let q=veh.filter(v=>v.stopped).length; if(q>stat.maxq)stat.maxq=q;
+  // exit
+  const before=veh.length;
+  veh=veh.filter(v=>{ if(v.x>895){ stat.exited++; stat.delayExitSum+=v.delay; return false;} return true;});
+}
+function draw(){
+  rc.clearRect(0,0,900,210);
+  // road
+  rc.fillStyle='#cfd6db'; rc.fillRect(0,150,900,40);
+  rc.strokeStyle='#fff'; rc.setLineDash([18,14]); rc.beginPath();rc.moveTo(0,170);rc.lineTo(900,170);rc.stroke();rc.setLineDash([]);
+  // signals
+  for(let i=0;i<3;i++){ rc.fillStyle='#333'; rc.fillRect(SX[i]-3,118,6,32);
+    rc.fillStyle=isGreen(i)?'#2ecc71':'#e74c3c'; rc.beginPath();rc.arc(SX[i],112,8,0,7);rc.fill();
+    rc.fillStyle='#333';rc.font='11px Arial';rc.fillText('S'+(i+1),SX[i]-7,104);
+    // queue count
+    const qn=veh.filter(v=>v.stopped && v.x<SX[i] && v.x>SX[i]-120).length;
+    rc.fillStyle='#e67e22';rc.fillText('Q='+qn,SX[i]-12,205);
+  }
+  // vehicles
+  for(const c of veh){ rc.fillStyle=c.stopped?'#e67e22':'#2456b8'; rc.fillRect(c.x-L,158,L,18); }
+  // time-space
+  drawTS();
+  // KPIs
+  const avg = stat.exited? (stat.delayExitSum/stat.exited):0;
+  const aog = stat.arr? Math.round(stat.aog/stat.arr*100):0;
+  const stp = stat.exited? (stat.stops/stat.exited):0;
+  k_delay.textContent=avg.toFixed(1); k_aog.textContent=aog+'%';
+  k_stops.textContent=stp.toFixed(2); k_q.textContent=stat.maxq; k_thru.textContent=stat.exited;
+  if(base) showDelta(avg,aog,stp);
+}
+function showDelta(avg,aog,stp){
+  const f=(id,now,b,inv)=>{const e=document.getElementById(id);const d=now-b;
+    const good = inv? d>0 : d<0; e.textContent=(d>=0?'+':'')+d.toFixed(inv?0:1)+(inv?'%':''); e.className='d '+(good?'dn':'up');};
+  f('d_delay',avg,base.avg,false); f('d_aog',aog,base.aog,true); f('d_stops',stp,base.stp,false);
+  document.getElementById('d_q').textContent=(stat.maxq-base.q>=0?'+':'')+(stat.maxq-base.q);
+  document.getElementById('d_q').className='d '+((stat.maxq-base.q)<=0?'dn':'up');
+  document.getElementById('d_thru').textContent=(stat.exited-base.thru>=0?'+':'')+(stat.exited-base.thru);
+}
+function drawTS(){
+  tsc.clearRect(0,0,900,150); const W=900,H=150, cyW=W/2;        // show 2 cycles
+  // y = distance (top S3, bottom S1); x = time
+  const ys=[120,75,30]; // S1,S2,S3 distance rows
+  for(let i=0;i<3;i++){
+    const gm=P.g*P.C, off=offs()[i];
+    for(let rep=0;rep<2;rep++){ const x0=((off)%P.C)/P.C*cyW + rep*cyW;
+      tsc.fillStyle='rgba(46,204,113,.55)'; tsc.fillRect(x0, ys[i]-9, gm/P.C*cyW, 18);
+    }
+    tsc.fillStyle='#333';tsc.font='10px Arial';tsc.fillText('S'+(i+1),2,ys[i]+3);
+  }
+  // platoon line slope = speed across distance
+  const travS2=(SX[1]-SX[0])/vpx(), travS3=(SX[2]-SX[1])/vpx();
+  tsc.strokeStyle='#8C1D40';tsc.lineWidth=2;tsc.beginPath();
+  let x=((0)%P.C)/P.C*cyW; tsc.moveTo(x,120);
+  x+= travS2/P.C*cyW; tsc.lineTo(x,75); x+= travS3/P.C*cyW; tsc.lineTo(x,30); tsc.stroke();
+  tsc.fillStyle='#8C1D40';tsc.fillText('platoon',x-40,24);
+}
+function loop(){ if(running){ for(let s=0;s<2;s++) step(0.10);} draw(); requestAnimationFrame(loop);}
+play.onclick=()=>{running=!running; play.innerHTML=running?'&#10073;&#10073; Pause':'&#9658; Play';};
+reset.onclick=()=>{veh=[];t=0;stat={delaySum:0,stops:0,arr:0,aog:0,thru:0,maxq:0,exited:0,delayExitSum:0};base=null;
+  ['d_delay','d_aog','d_stops','d_q','d_thru'].forEach(i=>{document.getElementById(i).textContent='—';document.getElementById(i).className='d';});};
+base_btn=document.getElementById('base'); base_btn.onclick=()=>{ const avg=stat.exited?stat.delayExitSum/stat.exited:0;
+  base={avg, aog: stat.arr?Math.round(stat.aog/stat.arr*100):0, stp: stat.exited?stat.stops/stat.exited:0, q:stat.maxq, thru:stat.exited}; };
+green.onclick=()=>{ // auto green-wave: offsets = travel time at chosen speed
+  const tt2=(SX[1]-SX[0])/vpx(), tt3=(SX[2]-SX[0])/vpx();
+  o2.value=Math.round(tt2)%P.C; o3.value=Math.round(tt3)%P.C; sync(); };
+loop();
+</script></body></html>

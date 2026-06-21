@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.vscode/
+# OS
+.DS_Store
+desktop.ini
+Thumbs.db
+# LaTeX aux (if decks are added later)
+*.aux
+*.log
+*.out
+*.nav
+*.snm
+*.toc

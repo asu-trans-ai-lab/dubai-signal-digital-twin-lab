@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Dubai Signal Digital-Twin Lab</title>
+<style>
+:root{--maroon:#8C1D40;--gold:#FFC627;--grey:#595959;--teal:#0F6E78}
+body{margin:0;font-family:Segoe UI,Arial,sans-serif;color:#222;background:#f4f4f4}
+header{background:var(--maroon);color:#fff;padding:22px 18px}
+header h1{margin:0;font-size:22px} header p{margin:6px 0 0;opacity:.9;font-size:13px}
+.wrap{max-width:1000px;margin:0 auto;padding:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+.card{background:#fff;border:1px solid #ddd;border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,.08);overflow:hidden;display:flex;flex-direction:column}
+.card .b{height:6px;background:var(--gold)}
+.card .c{padding:12px 14px;flex:1;display:flex;flex-direction:column}
+.card h3{margin:.1em 0 .4em;color:var(--maroon);font-size:16px}
+.card p{font-size:13px;color:#444;flex:1}
+.card a{display:inline-block;margin-top:8px;background:var(--maroon);color:#fff;text-decoration:none;padding:7px 12px;border-radius:6px;font-size:13px;text-align:center}
+.card a:hover{background:#6f1733}
+.card a.alt{background:var(--teal)}
+h2{color:var(--maroon);border-bottom:3px solid var(--gold);padding-bottom:4px;margin-top:28px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.figs figure{margin:0;background:#fff;border:1px solid #ddd;border-radius:8px;padding:6px}
+.figs img{width:100%;border-radius:4px} .figs figcaption{font-size:11px;color:var(--grey);margin-top:4px}
+.disc{font-size:12px;color:var(--grey);font-style:italic;border-top:1px dashed #ccc;margin-top:24px;padding-top:10px}
+ul{font-size:13px} code{background:#eee;padding:1px 4px;border-radius:3px;font-size:12px}
+</style></head><body>
+<header>
+  <div class="wrap" style="padding-top:0;padding-bottom:0">
+    <h1>Dubai Signal Digital-Twin Lab</h1>
+    <p>Browser-based teaching labs for traffic-signal policy &mdash; built on open data (OpenStreetMap + grid2demand). IRF3 Day 1.</p>
+  </div>
+</header>
+<div class="wrap">
+  <h2>Interactive labs (no install &mdash; click to open)</h2>
+  <div class="grid">
+    <div class="card"><div class="b"></div><div class="c">
+      <h3>GPS Map-Matching &amp; Safety</h3>
+      <p>Real probe GPS over a Dubai base map: raw trace, map-matched route, per-segment delay, and a safety study (stops, hard-brakes, sharp turns).</p>
+      <a href="labs/Dubai_GPS_Safety_Lab.html">Open lab &rarr;</a></div></div>
+    <div class="card"><div class="b"></div><div class="c">
+      <h3>Corridor Digital Twin</h3>
+      <p>A 3-signal arterial. Change cycle, offset, split &amp; demand; watch queue, delay, and arrival-on-green respond against a saved baseline. Role missions for 5 groups.</p>
+      <a href="labs/Dubai_DigitalTwin_Lab.html" class="alt">Open lab &rarr;</a></div></div>
+    <div class="card"><div class="b"></div><div class="c">
+      <h3>Day-1 Teaching Guide</h3>
+      <p>Instructor companion: the creative mini-sessions (0A&ndash;3A) plus the classical signal "simple logic" and the activity/assessment plan.</p>
+      <a href="labs/IRF3_Day1_Teaching_Guide.html">Open guide &rarr;</a></div></div>
+  </div>
+
+  <h2>Dubai figures (from grid2demand / OSM)</h2>
+  <div class="figs">
+    <figure><img src="figures/dubai_network.png"><figcaption>Dubai study area (Al Barsha / SZR) &mdash; OSM network</figcaption></figure>
+    <figure><img src="figures/dubai_grid2demand.png"><figcaption>grid2demand: zones + OD desire lines</figcaption></figure>
+    <figure><img src="figures/dubai_demand_heat.png"><figcaption>trip attraction by zone</figcaption></figure>
+  </div>
+
+  <h2>Docs &amp; data</h2>
+  <ul>
+    <li><a href="docs/IRF3_Teaching_Plan.md">Teaching plan, timetable, practice &amp; student know-how</a></li>
+    <li><a href="docs/day1_sigmax_dubai_intersection.md">Sigma-X Dubai intersection worksheet</a></li>
+    <li><a href="data/Dubai_Lab_data.json">GPS lab data (JSON)</a> &middot; <a href="scripts/">generator scripts</a></li>
+    <li><a href="DATA_SOURCES.md">Data sources &amp; licensing</a> &middot; <a href="README.md">README</a></li>
+  </ul>
+
+  <p class="disc">Dubai scenarios use <b>open / prototype data</b> (OpenStreetMap &copy; OSM contributors, ODbL; grid2demand output) and are for <b>training only &mdash; not official RTA data</b>.</p>
+</div>
+</body></html>

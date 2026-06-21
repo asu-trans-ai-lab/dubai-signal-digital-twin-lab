@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>IRF3 Day 1 - Teaching Guide</title>
+<style>
+:root{--maroon:#8C1D40;--gold:#FFC627;--grey:#595959;--teal:#0F6E78;}
+*{box-sizing:border-box}
+body{margin:0;font-family:Segoe UI,Arial,sans-serif;color:#222;line-height:1.5}
+#top{background:var(--maroon);color:#fff;padding:12px 18px;position:sticky;top:0;z-index:10}
+#top h1{margin:0;font-size:18px} #top .s{font-size:12px;opacity:.85}
+.layout{display:flex;gap:0;align-items:flex-start}
+nav{flex:0 0 232px;position:sticky;top:54px;align-self:flex-start;height:calc(100vh - 54px);overflow:auto;
+  background:#faf7f8;border-right:1px solid #e3d7db;padding:10px 8px;font-size:13px}
+nav a{display:block;color:#333;text-decoration:none;padding:4px 8px;border-radius:5px}
+nav a:hover{background:#f0e3e8} nav .g{color:var(--maroon);font-weight:700;margin:10px 4px 3px;font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+main{flex:1;padding:18px 26px;max-width:900px}
+h2{color:var(--maroon);border-bottom:3px solid var(--gold);padding-bottom:4px;margin-top:30px}
+h3{color:var(--maroon);margin-bottom:4px}
+.pill{display:inline-block;font-size:10px;font-weight:700;border-radius:4px;padding:1px 6px;vertical-align:middle}
+.cre{background:var(--gold);color:#000}.cla{background:var(--maroon);color:#fff}.act{background:var(--teal);color:#fff}
+.card{border:1px solid #e0e0e0;border-radius:9px;padding:10px 14px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.hook{border-left:4px solid var(--maroon);background:#faf6f7}
+.action{border-left:4px solid var(--teal);background:#f0f7f8}
+.logic{border-left:4px solid var(--gold);background:#fffdf3}
+.say{color:var(--maroon);font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0}
+th,td{border:1px solid #ddd;padding:5px 8px;text-align:left}
+th{background:#f3eef0;color:var(--maroon)}
+code{background:#f2f2f2;padding:1px 4px;border-radius:3px;font-size:12px}
+.small{font-size:12px;color:var(--grey)}
+.flow{font-size:12px;color:var(--grey);margin:4px 0}
+</style></head><body>
+<div id="top"><h1>IRF3 &mdash; Day 1 Teaching Guide</h1>
+  <div class="s">Creative interleave mini-sessions + classical signal logic &middot; rhythm: creative hook &rarr; classical concept &rarr; engineering rule &rarr; reaction &rarr; next</div></div>
+<div class="layout">
+<nav>
+  <div class="g">How it works</div>
+  <a href="#how">Methodology &amp; flow</a>
+  <a href="#legend">Legend &amp; rhythm</a>
+  <div class="g">Creative mini-sessions</div>
+  <a href="#m0a">0A &middot; Opening</a>
+  <a href="#m1a">1A &middot; Falcon / Nature</a>
+  <a href="#m1b">1B &middot; Human Body</a>
+  <a href="#m1c">1C &middot; AlphaGo / Policy</a>
+  <a href="#m2a">2A &middot; Phase Grammar</a>
+  <a href="#m2b">2B &middot; GMNS Inventory</a>
+  <a href="#m2c">2C &middot; Timing Policy</a>
+  <a href="#m3a">3A &middot; Dashboard Lab</a>
+  <div class="g">Signal logic (simple)</div>
+  <a href="#l1">Why signalize &amp; warrants</a>
+  <a href="#l2">Phase, cycle, split, offset</a>
+  <a href="#l3">Yellow, all-red, ped clearance</a>
+  <a href="#l4">Ring-barrier</a>
+  <a href="#l5">Saturation flow, capacity, v/c</a>
+  <a href="#l6">Webster &amp; green split</a>
+  <a href="#l7">Queue, delay, LOS</a>
+  <a href="#l8">Activities &amp; assessment</a>
+</nav>
+<main>
+
+<h2 id="how">Methodology &amp; flow</h2>
+<p>Day 1 alternates two kinds of slides. <span class="pill cre">letter</span> files (0A, 1A&hellip;) are <b>creative interleave</b> mini-sessions; <span class="pill cla">Session</span> = your existing <b>classical</b> deck. The value is the <b>switching rhythm</b> &mdash; every creative metaphor lands back on a signal object.</p>
+<p class="flow"><b>Flow:</b> 0A &rarr; 1A&middot;1B&middot;1C &rarr; <b>Session 1 (classical)</b> &rarr; 2A&middot;2B&middot;2C &rarr; <b>Session 2 (classical)</b> &rarr; 3A lab &rarr; <b>Session 3 (AI)</b> &rarr; Day 2.</p>
+<p class="flow"><b>Spine:</b> Falcon &rarr; Human Body &rarr; AlphaGo &rarr; Signal &rarr; Green Wave &rarr; AI/CV &rarr; TMC &rarr; Digital Twin. Day 1 lives in Signal/Green-Wave.</p>
+
+<h2 id="legend">Legend &amp; rhythm</h2>
+<p><span class="pill cre">creative hook</span> a story/image &nbsp; <span class="pill cla">classical</span> your slides &nbsp; <span class="pill act">action</span> vote / build / discuss</p>
+<p class="small">Slide recipe: <b>one visual scene + one engineering sentence + one participant action</b>. Tiers: Must Know (exam) / Should Know (practice) / Future Ready (concept, not code).</p>
+
+<h2 id="m0a">0A &middot; Opening Spine <span class="pill cre">creative</span></h2>
+<div class="card hook"><b>Hook:</b> "This is not an old signal-timing class." A traffic signal is a <b>right-of-way policy system</b>.</div>
+<p class="say">Big sentence: The light is the interface. The policy is the system.</p>
+<div class="card action"><b>Action &mdash; vote:</b> who is the signal protecting first? (A mainline / B peds / C emergency / D all conflicting users under right-of-way). Answer: <b>D &mdash; safety first, priority second.</b></div>
+<p class="small">Lands on: course overview, learning objectives, agenda. Show the metro-map spine; today is the gold area.</p>
+
+<h2 id="m1a">1A &middot; Falcon / Nature &rarr; Why Signalize <span class="pill cre">creative</span></h2>
+<div class="card hook"><b>Hook:</b> the falcon = perception, focus, disciplined action under human guidance. Flocks coordinate with local rules: separation, alignment, cohesion, priority, feedback (<b>Nature-IP</b>).</div>
+<p class="say">"Nature gives the mechanisms; engineering turns them into safe right-of-way policies."</p>
+<table><tr><th>Nature</th><th>Signal equivalent</th></tr>
+<tr><td>Separation</td><td>conflict matrix, red, clearance</td></tr>
+<tr><td>Priority</td><td>bus / emergency / pedestrian priority</td></tr>
+<tr><td>Feedback</td><td>actuated / adaptive control, ATSPM</td></tr></table>
+<div class="card action"><b>Activity 1 &mdash; Dubai Priority Stack (90 s):</b> rank pedestrian-in-heat, late bus, mainline queue, emergency vehicle, blocked downstream from <b>hard constraint &rarr; efficiency</b>. Expected: conflict/EV safety &rarr; ped clearance &rarr; transit/EV priority &rarr; queue &rarr; comfort.</div>
+<p class="small">Lands on: why signalize, conflict points, MUTCD warrants (as policy gates), trade-offs.</p>
+
+<h2 id="m1b">1B &middot; Human Body &rarr; Clearance &amp; Safety <span class="pill cre">creative</span></h2>
+<div class="card hook"><b>Hook:</b> layered human control (reflex / learned / intention). Reaction time is real and bounded &mdash; that is <i>why</i> yellow exists.</div>
+<div class="card action"><b>Activity 2 &mdash; Stop or Go? (5 min):</b> yellow starts; vehicles A (close/fast), B (mid), C (far/slow) &mdash; stop or go? Identify the dilemma zone.</div>
+<p class="say">Yellow timing protects human decision time. Pedestrian clearance can control the minimum green and cannot be cut for priority.</p>
+<p class="small">Lands on: yellow interval, all-red, dilemma zone, pedestrian crossing time, operation modes.</p>
+
+<h2 id="m1c">1C &middot; AlphaGo / DP / RL &rarr; State, Action, Policy <span class="pill cre">creative</span></h2>
+<table><tr><th>AlphaGo</th><th>Traffic signal</th></tr>
+<tr><td>State / board</td><td>queues, arrivals, phase, ped call</td></tr>
+<tr><td>Action / move</td><td>hold / switch / extend phase</td></tr>
+<tr><td>Legal action</td><td>conflict-free phase + clearance</td></tr>
+<tr><td>Policy</td><td>the timing plan</td></tr>
+<tr><td>Value / Feedback</td><td>delay, queue, safety &middot; ATSPM</td></tr></table>
+<p class="say">"AlphaGo plays on a board. Signal AI plays on a space-time network." RL improves the basic policy <i>inside</i> the safety envelope.</p>
+<div class="card action"><b>Activity 3 &mdash; Legal / illegal / conditional:</b> (1) NB+SB through (legal) (2) EB-left + WB through (illegal) (3) extend green during ped clearance (illegal) (4) EV preemption after safe clearance (conditional).</div>
+<p class="small">Lands on: operation modes, definitions, then Session 2 phasing.</p>
+
+<h2 id="m2a">2A &middot; Phase = Safe Action <span class="pill cre">creative</span></h2>
+<p class="say">Phase = safe action. Ring-barrier = the grammar of legal actions; concurrency is the conflict matrix.</p>
+<div class="card action"><b>Movement cards:</b> build one safe phase from {NB-thru, SB-thru, EB-left, WB-thru, Ped-N, right-turn, bus-priority}; name a card that cannot join, and why.</div>
+<p class="small">Lands on: lane groups, dual-ring, protected/permitted, lead-lag, cross-product.</p>
+
+<h2 id="m2b">2B &middot; GMNS = Machine-Readable Policy Memory <span class="pill cre">creative</span></h2>
+<p class="say">No inventory &rArr; no scalable AI, dashboard, or feedback loop.</p>
+<div class="card action"><b>Build the data object &mdash; fill one row:</b> <code>Intersection=Dubai_001 | Movement=NB-through | Phase=2 | Split=35s | Detector=camera | Feedback=arrival-on-green</code></div>
+<p class="small">Lands on: GMNS node/link/movement, UTDF/Sigma-X, OSM2GMNS.</p>
+
+<h2 id="m2c">2C &middot; Timing Plan = Basic Policy <span class="pill cre">creative</span></h2>
+<p class="say">Cycle = rhythm; split = service allocation; queue/delay = consequence; LOS = value.</p>
+<div class="card action"><b>Activity 4 &mdash; Green-Time Budget Game (8 min):</b> allocate 100 s of green across mainline / side / left / pedestrian. Then: who complains?</div>
+<p class="small">Lands on: Webster cycle, green allocation, saturation flow, v/c, queue dynamics, LOS.</p>
+
+<h2 id="m3a">3A &middot; Afternoon Dashboard Lab <span class="pill cre">creative</span></h2>
+<p>Dashboard = <b>state viewer</b>; simulation = <b>consequence viewer</b>; comparison = <b>policy choice</b>. Tools (browser, no install):</p>
+<ul class="small">
+<li><code>Dubai_GPS_Safety_Lab.html</code> &mdash; real probe GPS: map-matching + safety study (anchor station)</li>
+<li><code>Dubai_DigitalTwin_Lab.html</code> &mdash; change cycle/offset/split, watch queue/delay/AoG; baseline compare</li>
+<li>Existing ASU dashboards (timing explorer, CV, corridor sim, compare) reframed Dubai-style</li>
+</ul>
+<div class="card action"><b>Role missions:</b> G1 signal engineer &middot; G2 safety &middot; G3 TMC &middot; G4 transit &middot; G5 data &mdash; same twin, different questions.<br>
+<b>Activity 6 &mdash; Dashboard Detective (20 min):</b> find the worst movement, the likely cause, one safe policy adjustment.<br>
+<b>Activity 5 &mdash; Signal Policy Card:</b> state &middot; action/policy &middot; safety constraint &middot; priority &middot; feedback metric.</div>
+<p class="small">Bridge to Day 2: ATSPM measures whether today's policy worked.</p>
+
+<h2 id="l1">Signal logic 1 &middot; Why signalize &amp; warrants <span class="pill cla">classical</span></h2>
+<div class="card logic">A signal <b>rations right-of-way in time</b> &mdash; it does not create capacity. A 4-leg intersection has 32 vehicle conflict points; signals remove crossing conflicts in time. Install only when a <b>MUTCD warrant</b> (volume, 4-hour, peak, pedestrian, school, coordination, crash, network, grade-crossing) is met &mdash; necessary, not sufficient; weigh alternatives (signing, AWSC, roundabout) first.</div>
+
+<h2 id="l2">Signal logic 2 &middot; Phase, cycle, split, offset <span class="pill cla">classical</span></h2>
+<div class="card logic"><b>Movement</b> &sub; <b>Phase</b> (compatible movements served together) &sub; <b>Cycle</b> (one full sequence). <b>Split</b> = share of cycle for a phase. <b>Offset</b> = time difference of green start between adjacent signals (makes the green wave). <b>Effective green</b> g = G + Y + AR &minus; lost time.</div>
+
+<h2 id="l3">Signal logic 3 &middot; Yellow, all-red, pedestrian clearance <span class="pill cla">classical</span></h2>
+<div class="card logic">
+Yellow &asymp; <code>t + 1.47v / (2a + 64.4&middot;0.01G)</code> (perception-reaction + braking).<br>
+All-red &asymp; <code>(W + L) / (1.47v)</code> (clear the box).<br>
+Pedestrian clearance (FDW) &asymp; <code>L_crossing / 3.5 ft/s</code>; total ped = WALK + FDW. These are <b>safety transitions</b> &mdash; non-negotiable.</div>
+
+<h2 id="l4">Signal logic 4 &middot; Ring-barrier <span class="pill cla">classical</span></h2>
+<div class="card logic">NEMA dual-ring, 8-phase: two rings run concurrently; a <b>barrier</b> separates the two streets. Even phases = through, odd = left turns. Phases on the same side of the barrier can be green together (e.g. &phi;2+&phi;6); never across the barrier. The ring-barrier <b>is</b> the conflict matrix in standard form.</div>
+
+<h2 id="l5">Signal logic 5 &middot; Saturation flow, capacity, v/c <span class="pill cla">classical</span></h2>
+<div class="card logic">Saturation flow s &asymp; 1900 veh/h/lane adjusted by HCM factors (width, heavy-veh, grade, parking, area, turns&hellip;). Capacity <code>c = s &middot; g/C</code>. Degree of saturation <code>X = v/c</code> &mdash; the key operating number. X &gt; 1 &rArr; oversaturated (queue grows each cycle).</div>
+
+<h2 id="l6">Signal logic 6 &middot; Webster &amp; green split <span class="pill cla">classical</span></h2>
+<div class="card logic">Optimum cycle <code>C&#8338; = (1.5L + 5) / (1 &minus; Y)</code>, Y = &Sigma; critical flow ratios. Allocate green <code>g&#7522; = (C&#8338; &minus; L) &middot; y&#7580;&#7522; / Y</code> to equalize X across critical movements. Then check min green and pedestrian needs.</div>
+
+<h2 id="l7">Signal logic 7 &middot; Queue, delay, LOS <span class="pill cla">classical</span></h2>
+<div class="card logic">D/D/1: queue forms during red, clears at (s&minus;v) during green; the area between cumulative arrivals/departures is total delay. HCM control delay d = d&#8321;&middot;PF + d&#8322; + d&#8323;. LOS by control delay (s/veh): A &le;10, B &le;20, C &le;35, D &le;55, E &le;80, F &gt;80. Spillback (queue storage ratio &gt; 1) is a hard failure.</div>
+
+<h2 id="l8">Activities &amp; assessment <span class="pill act">interactive</span></h2>
+<table><tr><th>#</th><th>Activity</th><th>When</th><th>Output</th></tr>
+<tr><td>1</td><td>Dubai Priority Stack</td><td>1A</td><td>priority stack</td></tr>
+<tr><td>2</td><td>Stop or Go?</td><td>1B</td><td>dilemma-zone vote</td></tr>
+<tr><td>3</td><td>Legal Action Quiz</td><td>1C / 2A</td><td>phase = safe action</td></tr>
+<tr><td>4</td><td>Green-Time Budget Game</td><td>2C</td><td>split as trade-off</td></tr>
+<tr><td>5</td><td>Signal Policy Card</td><td>before lab</td><td>one card / group</td></tr>
+<tr><td>6</td><td>Dashboard Detective</td><td>3A</td><td>diagnosis row</td></tr></table>
+<p class="small">Assessment (100): Day-1 quiz 20 &middot; Day-2 quiz 20 &middot; Day-3 quiz 15 &middot; worksheets 25 &middot; final case 20. Pass 70, distinction 85; advanced AI/RL is bonus only.</p>
+<p class="small" style="margin-top:20px;border-top:1px dashed #ccc;padding-top:8px">IRF3 Day 1 Teaching Guide &middot; companion to the creative interleave decks (0A&ndash;3A) and the classical Session 1&ndash;3 decks. Dubai scenarios use prototype data &mdash; not official RTA data.</p>
+</main>
+</div>
+</body></html>
