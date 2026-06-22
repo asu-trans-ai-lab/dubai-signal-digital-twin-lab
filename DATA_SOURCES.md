@@ -14,3 +14,6 @@ All data here is **open or prototype** and used for **training only — not offi
 
 ## Safety-flag thresholds (GPS lab)
 stop < 5 km/h · hard brake Δ > 18 km/h between consecutive points · sharp turn heading-change > 50° at > 15 km/h. Tune in `scripts/make_dubai_lab.py`.
+
+## Dubai innovation reference
+- Dubai Airshow — Future of UAM: https://www.dubaiairshow.aero/usefulinfo/info/news/future-of-uam/ — https://www.dubaiairshow.aero/
