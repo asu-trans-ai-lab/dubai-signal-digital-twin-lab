@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Coordination Intelligence across modes</title>
+<style>
+:root{--maroon:#8C1D40;--gold:#FFC627;--teal:#0F6E78;--grey:#595959}
+body{margin:0;font-family:Segoe UI,Arial,sans-serif;color:#222;background:#f4f4f4}
+header{background:var(--maroon);color:#fff;padding:22px 18px}
+header h1{margin:0;font-size:23px} header p{margin:6px 0 0;opacity:.92;font-size:13px;max-width:860px}
+.wrap{max-width:1040px;margin:0 auto;padding:18px}
+.lens{background:#fff;border:1px solid #ddd;border-radius:10px;padding:14px 16px;margin-top:8px}
+.lens b{color:var(--maroon)} .chain{font-size:15px;text-align:center;margin:6px 0;color:#333}
+.chain span{display:inline-block;background:var(--gold);border-radius:6px;padding:3px 9px;margin:2px;font-weight:700}
+h2{color:var(--maroon);border-bottom:3px solid var(--gold);padding-bottom:4px;margin-top:26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.card{background:#fff;border:1px solid #ddd;border-radius:10px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.08);display:flex;flex-direction:column}
+.card .b{height:6px;background:var(--gold)}
+.card .c{padding:12px 14px;flex:1;display:flex;flex-direction:column}
+.card h3{margin:.1em 0 .3em;color:var(--maroon);font-size:16px}
+.card .sap{font-size:11.5px;color:#444;margin:4px 0;flex:1}
+.card .sap b{color:var(--teal)}
+.card img{width:100%;border-radius:6px;border:1px solid #eee;margin:4px 0}
+.card a{display:inline-block;margin-top:6px;background:var(--maroon);color:#fff;text-decoration:none;padding:7px 12px;border-radius:6px;font-size:13px;text-align:center}
+.card a.alt{background:var(--teal)} .card a.soon{background:#bbb;pointer-events:none}
+.note{background:#fff8e6;border:1px solid var(--gold);border-radius:8px;padding:10px 14px;font-size:13px;margin-top:14px}
+.disc{font-size:12px;color:var(--grey);font-style:italic;border-top:1px dashed #ccc;margin-top:24px;padding-top:10px}
+</style></head><body>
+<header>
+  <div class="wrap" style="padding-top:0;padding-bottom:0">
+    <h1>Coordination Intelligence &mdash; beyond signals</h1>
+    <p>One idea scales across every mode: a system <b>observes a state</b>, chooses a <b>legal action</b> under a <b>policy</b>,
+    and improves from <b>feedback</b>. We don't simulate the whole world &mdash; we teach the same lens, mode by mode.</p>
+  </div>
+</header>
+<div class="wrap">
+  <div class="lens">
+    <div class="chain"><span>State</span> &rarr; <span>Action</span> &rarr; <span>Legal action</span> &rarr; <span>Policy</span> &rarr; <span>Value / Feedback</span> &rarr; <span>Search</span></div>
+    <p style="font-size:12.5px;margin:6px 0 0;color:#444">From AlphaGo to a signal to a rail yard to an air-taxi network &mdash; the grammar is the same; only the <b>state</b>, the <b>legal actions</b>, and the <b>safety constraints</b> change.</p>
+  </div>
+
+  <h2>The modes (each is one interactive or figure)</h2>
+  <div class="grid">
+    <div class="card"><div class="b"></div><div class="c">
+      <h3>Intersection signal</h3>
+      <div class="sap"><b>state</b> queues/arrivals/phase &middot; <b>action</b> hold/switch/extend &middot; <b>policy</b> timing plan &middot; <b>feedback</b> delay, ATSPM</div>
+      <a href="labs/Dubai_DigitalTwin_Lab.html" class="alt">Corridor Digital Twin &rarr;</a></div></div>
+
+    <div class="card"><div class="b"></div><div class="c">
+      <h3>Corridor green wave</h3>
+      <div class="sap"><b>state</b> platoon arrivals &middot; <b>action</b> offset/cycle &middot; <b>policy</b> coordinated plan &middot; <b>feedback</b> arrival-on-green</div>
+      <a href="labs/Dubai_GPS_Safety_Lab.html">GPS + Safety lab &rarr;</a></div></div>
+
+    <div class="card"><div class="b"></div><div class="c">
+      <h3>Freight rail blocking</h3>
+      <img src="figures/national_rail.png" alt="US rail yards">
+      <div class="sap"><b>state</b> cars at yards &middot; <b>action</b> which block/train &middot; <b>policy</b> blocking plan &middot; <b>feedback</b> dwell, cost (RAS competition; ANL national network)</div>
+      <a href="#" class="soon">3D rail twin &mdash; from your ANL data (next)</a></div></div>
+
+    <div class="card"><div class="b"></div><div class="c">
+      <h3>Urban Air Mobility</h3>
+      <div class="sap"><b>state</b> vertiport demand &middot; <b>action</b> dispatch/route &middot; <b>policy</b> air-taxi schedule &middot; <b>feedback</b> wait, airspace safety</div>
+      <a href="labs/Dubai_UAM_3D.html" class="alt">3D UAM scene &rarr;</a></div></div>
+
+    <div class="card"><div class="b"></div><div class="c">
+      <h3>Nature / flocking</h3>
+      <div class="sap"><b>state</b> neighbours &middot; <b>action</b> steer &middot; <b>rules</b> separation/alignment/cohesion/priority &middot; <b>feedback</b> avoid threat (pigeon &amp; swift data)</div>
+      <a href="labs/Nature_IP_Flocking.html" class="alt">Flocking sim &rarr;</a></div></div>
+
+    <div class="card"><div class="b"></div><div class="c">
+      <h3>EV &amp; logistics</h3>
+      <div class="sap"><b>state</b> SoC/orders/locations &middot; <b>action</b> route/charge/assign &middot; <b>policy</b> fleet plan &middot; <b>feedback</b> cost, energy, service</div>
+      <a href="#" class="soon">EV charging / delivery sim (next)</a></div></div>
+  </div>
+
+  <div class="note">
+    <b>Why it scales &amp; the human dimension:</b> the same maths serves very different goals &mdash; and the goals are a
+    <b>policy choice</b>: safety vs throughput, equity across neighbourhoods, emissions, who gets priority, and who is accountable
+    when an AI recommends an action. Teaching the lens makes those trade-offs <em>visible and debatable</em>, not hidden in a black box.
+  </div>
+
+  <p class="disc">Teaching artifacts built on open / prototype data (OpenStreetMap ODbL; ANL/FAF national rail; public collective-motion datasets). Not official operational data. &mdash; IRF3 "Coordination Intelligence".</p>
+</div>
+</body></html>

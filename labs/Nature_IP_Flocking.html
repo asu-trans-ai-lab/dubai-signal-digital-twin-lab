@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Nature-IP: Flocking - coordination without a controller</title>
+<style>
+:root{--maroon:#8C1D40;--gold:#FFC627;--teal:#0F6E78;--grey:#595959}
+html,body{margin:0;height:100%;overflow:hidden;font-family:Segoe UI,Arial,sans-serif;background:#0d1526}
+#bar{position:absolute;top:0;left:0;right:0;z-index:5;padding:9px 14px;color:#fff;
+  background:linear-gradient(180deg,rgba(140,29,64,.94),rgba(140,29,64,0));pointer-events:none}
+#bar h1{margin:0;font-size:17px} #bar .tag{background:var(--gold);color:#000;font-size:10px;font-weight:700;border-radius:4px;padding:2px 6px}
+#bar p{margin:3px 0 0;font-size:12px;opacity:.9;max-width:720px}
+#panel{position:absolute;bottom:12px;left:12px;z-index:5;background:rgba(13,21,38,.82);color:#fff;border:1px solid #33405e;border-radius:8px;padding:9px 12px;font-size:12px;width:230px}
+#panel h3{margin:.1em 0 .5em;color:var(--gold);font-size:12px}
+.ctl{display:grid;grid-template-columns:84px 1fr;align-items:center;gap:5px;margin:4px 0}
+#panel input[type=range]{width:100%}
+#panel button{background:var(--maroon);color:#fff;border:none;border-radius:5px;padding:5px 9px;cursor:pointer;margin:4px 4px 0 0}
+#map{position:absolute;bottom:12px;right:12px;z-index:5;background:rgba(13,21,38,.82);color:#fff;border:1px solid #33405e;border-radius:8px;padding:9px 12px;font-size:11.5px;width:270px}
+#map h3{margin:.1em 0 .4em;color:var(--gold);font-size:12px}
+#map table{width:100%;border-collapse:collapse} #map td{padding:2px 4px;border-bottom:1px solid #2a3550;vertical-align:top}
+.disc{position:absolute;top:62px;right:12px;color:#9fb0d0;font-size:10px;font-style:italic}
+canvas{display:block}
+</style></head><body>
+<div id="bar">
+  <h1>Nature-IP &mdash; Flocking <span class="tag">INTERACTIVE</span></h1>
+  <p>Thousands of birds coordinate with <b>no central controller</b> &mdash; just local rules. Click to drop a
+  <b>falcon</b> (threat); watch the flock respond. Each rule maps to a traffic-signal idea.</p>
+</div>
+<div class="disc">Boids model (Reynolds). Nature gives the mechanisms; engineering turns them into safe right-of-way policies.</div>
+<div id="panel">
+  <h3>Local rules (weights)</h3>
+  <div class="ctl"><label>Separation</label><input id="sep" type="range" min="0" max="200" value="110"></div>
+  <div class="ctl"><label>Alignment</label><input id="ali" type="range" min="0" max="200" value="90"></div>
+  <div class="ctl"><label>Cohesion</label><input id="coh" type="range" min="0" max="200" value="70"></div>
+  <div class="ctl"><label>Boids</label><input id="num" type="range" min="40" max="320" value="160"></div>
+  <button id="play">&#10073;&#10073; Pause</button><button id="clearfalcon">remove falcon</button>
+</div>
+<div id="map">
+  <h3>Nature-IP &rarr; traffic signal</h3>
+  <table>
+    <tr><td><b>Separation</b></td><td>conflict matrix, red, clearance</td></tr>
+    <tr><td><b>Alignment</b></td><td>platoon progression, green wave</td></tr>
+    <tr><td><b>Cohesion</b></td><td>keep the platoon together</td></tr>
+    <tr><td><b>Priority</b> (falcon)</td><td>bus / emergency / incident response</td></tr>
+    <tr><td><b>Feedback</b></td><td>actuated / adaptive control, ATSPM</td></tr>
+  </table>
+</div>
+<canvas id="c"></canvas>
+<script>
+const cv=document.getElementById('c'),x=cv.getContext('2d');
+let W,H; function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;} size(); addEventListener('resize',size);
+let N=160, running=true, falcon=null;
+let B=[];
+function rnd(a,b){return a+Math.random()*(b-a);}
+function mk(){return {x:rnd(0,W),y:rnd(0,H),vx:rnd(-1,1),vy:rnd(-1,1)};}
+function reset(n){B=[];for(let i=0;i<n;i++)B.push(mk());}
+reset(N);
+const g=id=>+document.getElementById(id).value;
+document.getElementById('num').oninput=e=>{N=+e.target.value;reset(N);};
+document.getElementById('play').onclick=()=>{running=!running;document.getElementById('play').innerHTML=running?'&#10073;&#10073; Pause':'&#9658; Play';};
+document.getElementById('clearfalcon').onclick=()=>falcon=null;
+cv.onclick=e=>falcon={x:e.clientX,y:e.clientY};
+function step(){
+  const sep=g('sep')/100, ali=g('ali')/100, coh=g('coh')/100;
+  const R=46, Rs=22, maxv=3.4;
+  for(const b of B){
+    let ax=0,ay=0, cx=0,cy=0,vx=0,vy=0,sx=0,sy=0,n=0,ns=0;
+    for(const o of B){ if(o===b)continue;
+      const dx=o.x-b.x, dy=o.y-b.y, d2=dx*dx+dy*dy;
+      if(d2<R*R){ cx+=o.x;cy+=o.y;vx+=o.vx;vy+=o.vy;n++;
+        if(d2<Rs*Rs){ sx-=dx;sy-=dy;ns++; } }
+    }
+    if(n){ cx/=n;cy/=n;vx/=n;vy/=n;
+      ax+=(cx-b.x)*0.001*coh + (vx-b.vx)*0.05*ali;
+      ay+=(cy-b.y)*0.001*coh + (vy-b.vy)*0.05*ali; }
+    if(ns){ ax+=sx*0.02*sep; ay+=sy*0.02*sep; }
+    if(falcon){ const dx=b.x-falcon.x, dy=b.y-falcon.y, d=Math.hypot(dx,dy)||1;
+      if(d<160){ ax+=dx/d*1.6; ay+=dy/d*1.6; } }
+    b.vx+=ax; b.vy+=ay;
+    const sp=Math.hypot(b.vx,b.vy); if(sp>maxv){b.vx=b.vx/sp*maxv;b.vy=b.vy/sp*maxv;}
+    b.x+=b.vx; b.y+=b.vy;
+    if(b.x<0)b.x+=W; if(b.x>W)b.x-=W; if(b.y<0)b.y+=H; if(b.y>H)b.y-=H;
+  }
+}
+function draw(){
+  x.fillStyle='#0d1526'; x.fillRect(0,0,W,H);
+  x.fillStyle='#cfe0ff';
+  for(const b of B){ const a=Math.atan2(b.vy,b.vx);
+    x.save();x.translate(b.x,b.y);x.rotate(a);
+    x.beginPath();x.moveTo(6,0);x.lineTo(-4,3);x.lineTo(-4,-3);x.closePath();x.fill();x.restore(); }
+  if(falcon){ x.fillStyle='#FFC627'; x.beginPath();x.arc(falcon.x,falcon.y,9,0,7);x.fill();
+    x.strokeStyle='rgba(255,198,39,.4)';x.beginPath();x.arc(falcon.x,falcon.y,160,0,7);x.stroke();
+    x.fillStyle='#FFC627';x.font='11px Arial';x.fillText('falcon (priority/threat)',falcon.x+12,falcon.y); }
+}
+function loop(){ if(running)step(); draw(); requestAnimationFrame(loop);} loop();
+</script></body></html>
