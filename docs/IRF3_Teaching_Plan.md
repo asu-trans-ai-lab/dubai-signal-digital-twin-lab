@@ -42,8 +42,11 @@ Letter files (0A, 1A…) = creative interleave slides; "Session N" = the classic
 | 11:00 | **2C** Timing plan = basic policy (Green-Time Budget Game) | creative → Session 2 |
 | 11:20 | **2D** Hands-on: a typical **Dubai intersection in Sigma-X** | hands-on |
 | 11:30 | *lunch* | — |
-| 12:30 | **3A** Afternoon lab — Dubai GPS + Digital-Twin (role missions, Dashboard Detective) | lab |
+| 12:30 | **3A-0** Afternoon opener — Dubai RTA projects (signal AI/digital-twin, 67 measures, Vision Zero) + UAM future | context |
+| 12:45 | **3A** Lab — **ASU example first** (Apache/Tempe), then **Dubai adapted** (GPS + Digital-Twin); role missions, Dashboard Detective | lab |
 | 13:55 | Bridge to Day 2 (ATSPM = feedback) | — |
+
+**Lab principle:** learn each tool on the proven **ASU complete example** first, then apply it to the **Dubai-adapted** version — so the method is clear before the local data. RTA's own UTC-UX Fusion upgrade uses **AI + digital twin** (up to 37% flow gain), which is exactly the loop these labs practice.
 
 ### Day 2 — Corridor Coordination, ATSPM & the Green Wave → Intro to ITS
 | Time | Block |
@@ -83,7 +86,8 @@ Letter files (0A, 1A…) = creative interleave slides; "Session N" = the classic
 - **Sigma-X** workbook → a typical Dubai intersection → UTDF/GMNS export (Day 1, 2D).
 - **Dubai_GPS_Safety_Lab.html** — real probe GPS: map-matching + safety study.
 - **Dubai_DigitalTwin_Lab.html** — change cycle/offset/split, watch queue/delay/AoG vs a saved baseline; role missions.
-- Existing ASU dashboards (timing explorer, CV, corridor sim, compare) reframed Dubai-style.
+- **Dubai_UAM_3D.html** — 3D scene of eVTOL air taxis flying between vertiports over the Dubai network (future / emerging-mobility).
+- Existing ASU dashboards (timing explorer, CV, corridor sim, compare) — used as the **complete example first**, then reframed Dubai-style.
 
 **Role missions (afternoon, same twin):** G1 signal engineer · G2 safety · G3 TMC · G4 transit · G5 data.
 

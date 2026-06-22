@@ -10,6 +10,7 @@ index.html                      # landing page (GitHub Pages friendly)
 labs/
   Dubai_GPS_Safety_Lab.html     # real probe GPS: map-matching + safety study (Leaflet)
   Dubai_DigitalTwin_Lab.html    # 3-signal corridor twin: policy -> consequence, baseline compare
+  Dubai_UAM_3D.html             # 3D eVTOL / vertiport scene (Three.js)
   IRF3_Day1_Teaching_Guide.html # instructor guide: creative + classical signal logic
 data/
   Dubai_Lab_data.json           # embedded GPS/route data for the GPS lab
@@ -34,6 +35,7 @@ DATA_SOURCES.md                 # data provenance & licensing
 | **GPS Map-Matching & Safety** | raw GPS → map-matched route; per-segment delay; safety events (stops, hard-brakes, sharp turns) |
 | **Corridor Digital Twin** | change cycle/offset/split/demand → watch avg delay, arrival-on-green, stops, queue, throughput vs a saved baseline; "Auto green-wave"; 5 role missions |
 | **Day-1 Teaching Guide** | the creative mini-sessions (0A–3A) + classical signal logic + activities + assessment |
+| **Urban Air Mobility (3D)** | eVTOL air taxis between vertiports over the Dubai network (Three.js); future multimodal layer |
 
 ## Rebuild the data/figures
 ```
